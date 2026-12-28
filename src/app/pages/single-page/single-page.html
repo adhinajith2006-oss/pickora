@@ -1,0 +1,54 @@
+<a class="back link-arrow" routerLink="/products" [queryParams]="filters">
+  <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+  Back to products
+</a>
+@if (state() === 'loading') {
+  <div role="status" class="empty">
+    <div class="spinner-border mb-2"></div>
+    <p>Loading product…</p>
+  </div>
+} @else if (state() === 'missing') {
+  <div class="empty">
+    <h1>Product not found</h1>
+    <p>Choose another item from the catalogue.</p>
+    <a class="action" routerLink="/products">All products</a>
+  </div>
+} @else if (state() === 'error') {
+  <div class="empty" role="alert">
+    <h2>Couldn’t load this product</h2>
+    <button class="action mt-3" (click)="load()">Try again</button>
+  </div>
+} @else if (item(); as product) {
+  @if (backup()) {
+    <div class="notice">
+      Using previously saved details.
+      <button class="plain" (click)="load()">Retry live data</button>
+    </div>
+  }
+  <article>
+    <div class="photo">
+      <img [src]="product.image" [alt]="product.title" (error)="imageFallback($event, product.id)" />
+    </div>
+    <div>
+      <a class="eyebrow" routerLink="/products" [queryParams]="{ category: product.category }">
+        {{ categoryLabel(product.category) }}
+      </a>
+      <h1>{{ product.title }}</h1>
+      <div class="rating">
+        <span aria-hidden="true">★</span>
+        {{ product.rating.rate }} / 5 · {{ product.rating.count }} ratings
+      </div>
+      <strong>{{ product.price | currency: 'USD' }}</strong>
+      <h2>Product details</h2>
+      <p>{{ product.description }}</p>
+      <button
+        class="action"
+        [attr.aria-pressed]="saved.has(product.id)"
+        (click)="saved.toggle(product.id)"
+      >
+        <svg aria-hidden="true" class="icon"><use href="icons.svg#heart" /></svg>
+        {{ saved.has(product.id) ? 'Remove from saved' : 'Save product' }}
+      </button>
+    </div>
+  </article>
+}

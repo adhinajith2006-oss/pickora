@@ -1,0 +1,273 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #18142c;
+  --sub: #59576c;
+  --accent: #6136dc;
+  --line: #e7e4ef;
+  --stone: #f6f5fa;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #fff;
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a {
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.22s;
+}
+:focus-visible {
+  outline: 3px solid #6034e0;
+  outline-offset: 4px;
+}
+img {
+  max-width: 100%;
+}
+.shell {
+  width: min(91%, 1380px);
+  margin-inline: auto;
+}
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+.brand {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 1.85rem;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  font-weight: 780;
+}
+.brand img {
+  width: 38px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 680;
+  letter-spacing: -0.048em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.6rem, 4.7vw, 4.85rem);
+}
+h2 {
+  font-size: clamp(1.85rem, 2.75vw, 2.8rem);
+}
+p {
+  color: var(--sub);
+  line-height: 1.7;
+}
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  font-weight: 740;
+  letter-spacing: 0.145em;
+  margin-bottom: 16px;
+}
+.eyebrow:before {
+  content: '';
+  height: 3px;
+  width: 27px;
+  background: var(--accent);
+  border-radius: 6px;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  padding: 15px 24px;
+  border-radius: 40px;
+  color: white;
+  background: var(--ink);
+  font-weight: 610;
+  font-size: 0.95rem;
+}
+.action:hover {
+  background: #4422ac;
+  transform: translateY(-2px);
+}
+.action .icon {
+  width: 20px;
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+.link-arrow:hover,
+.plain:hover {
+  color: #5120c4;
+}
+.link-arrow .icon {
+  width: 20px;
+  transition: transform 0.2s;
+}
+.link-arrow:hover .icon {
+  transform: translateX(4px);
+}
+.plain {
+  font-weight: 610;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field {
+  width: 100%;
+  border: 1px solid #d6d5d1;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: #fff;
+}
+select.field {
+  padding-right: 34px;
+}
+.field:focus {
+  outline: 2px solid #222;
+  outline-offset: 1px;
+}
+.page-top {
+  padding: clamp(28px, 4vw, 66px) 0 26px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px clamp(14px, 1.6vw, 26px);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+.section-heading h2 {
+  margin: 0;
+}
+.empty {
+  padding: 65px 20px;
+  background: var(--stone);
+  border-radius: 22px;
+  text-align: center;
+}
+.notice {
+  margin: 0 0 20px;
+  background: #efeaff;
+  padding: 16px;
+  border-radius: 12px;
+}
+@media (max-width: 1050px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand {
+    font-size: 1.65rem;
+  }
+  .brand img {
+    width: 32px;
+  }
+}
+@media (max-width: 575px) {
+  .section-heading {
+    align-items: flex-end;
+  }
+  .section-heading h2 {
+    font-size: 1.55rem;
+  }
+  .link-arrow {
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+  .link-arrow .icon {
+    width: 16px;
+  }
+  .action {
+    font-size: 0.9rem;
+    padding: 13px 20px;
+  }
+  .eyebrow {
+    font-size: 0.68rem;
+  }
+  .products-grid {
+    gap: 26px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+.brand,
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.95rem;
+  letter-spacing: -0.07em;
+}
+.action {
+  background: var(--accent);
+  border-radius: 14px;
+}
+.eyebrow:before {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
