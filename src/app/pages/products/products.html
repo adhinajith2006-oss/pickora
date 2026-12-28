@@ -1,0 +1,65 @@
+<div class="page-top">
+  <div class="eyebrow">Catalogue</div>
+  <h1>All products</h1>
+</div>
+<div class="filters">
+  <label>
+    <svg aria-hidden="true" class="icon"><use href="icons.svg#search" /></svg>
+    <input
+      #term
+      class="field"
+      type="search"
+      placeholder="Search products"
+      aria-label="Search products"
+      [value]="search()"
+      (input)="update(term.value, category(), sort())"
+    />
+  </label>
+  <select
+    #group
+    class="field form-select"
+    aria-label="Category"
+    (change)="update(search(), group.value, sort())"
+  >
+    <option value="" [selected]="!category()">All categories</option>
+    @for (option of categories(); track option) {
+      <option [value]="option" [selected]="category() === option">{{ categoryLabel(option) }}</option>
+    }
+  </select>
+  <select
+    #order
+    aria-label="Sort by"
+    class="field form-select"
+    [value]="sort()"
+    (change)="update(search(), category(), order.value)"
+  >
+    <option value="">Default order</option>
+    <option value="low">Lowest price</option>
+    <option value="high">Highest price</option>
+    <option value="rating">Top rated</option>
+  </select>
+</div>
+<app-catalogue-state />
+@if (api.products().length) {
+  <div class="d-flex gap-3 align-items-center mb-4">
+    <span role="status">
+      {{ results().length }} {{ results().length === 1 ? 'product' : 'products' }}
+    </span>
+    @if (search() || category() || sort()) {
+      <button class="plain" (click)="update('', '', '')">Reset filters</button>
+    }
+  </div>
+  @if (results().length) {
+    <div class="products-grid">
+      @for (item of results(); track item.id) {
+        <app-product-card [product]="item" [filters]="filters()" />
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <h2>No matching products</h2>
+      <p>Try another word or choose a different category.</p>
+      <button class="action" (click)="update('', '', '')">Show all products</button>
+    </div>
+  }
+}

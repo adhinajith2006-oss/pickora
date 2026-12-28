@@ -1,0 +1,108 @@
+<div class="page-top">
+  <div class="row justify-content-between gy-4">
+    <section class="col-lg-5">
+      <div class="eyebrow">Contact us</div>
+      <h1>Talk to the editors.</h1>
+      <p>Have a question about a pick? Tell us what you’d like to see in the next edition.</p>
+      <address>
+        <strong>Pickora Editorial Studio</strong>
+        <br />
+        27 Paper Mill Lane, Koregaon Park, Pune 411001
+        <br />
+        editors&#64;pickora.example
+        <br />
+        Mon–Fri, 10 am to 6 pm IST
+      </address>
+      <h2>Our location</h2>
+      <p class="small">Our fictional studio is set in Koregaon Park, Pune. The map shows the neighbourhood.</p>
+      <iframe
+        title="Google map of Koregaon Park, Pune"
+        loading="lazy"
+        src="https://www.google.com/maps?q=Koregaon+Park+Pune+Maharashtra+India&amp;z=13&amp;output=embed"
+        allowfullscreen
+      ></iframe>
+    </section>
+    <div class="col-lg-6">
+      <form [formGroup]="form" (ngSubmit)="check()" (input)="checked = false" novalidate>
+        <h2>Write a message</h2>
+        <p>This demo checks your entries on this device. All fields are required.</p>
+        <label for="name">Your name</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="field"
+          required
+          maxlength="160"
+          [attr.aria-invalid]="fields.name.touched && fields.name.invalid"
+          aria-describedby="error-name"
+        />
+        <div class="error" id="error-name">
+          @if (fields.name.touched && fields.name.invalid) {
+            Enter a name with at least two characters.
+          }
+        </div>
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="field"
+          required
+          maxlength="160"
+          [attr.aria-invalid]="fields.email.touched && fields.email.invalid"
+          aria-describedby="error-email"
+        />
+        <div class="error" id="error-email">
+          @if (fields.email.touched && fields.email.invalid) {
+            Enter a valid email address.
+          }
+        </div>
+        <label for="subject">Subject</label>
+        <input
+          type="text"
+          id="subject"
+          formControlName="subject"
+          class="field"
+          required
+          maxlength="160"
+          [attr.aria-invalid]="fields.subject.touched && fields.subject.invalid"
+          aria-describedby="error-subject"
+        />
+        <div class="error" id="error-subject">
+          @if (fields.subject.touched && fields.subject.invalid) {
+            Add a short subject.
+          }
+        </div>
+        <label for="message">Message</label>
+        <textarea
+          rows="5"
+          id="message"
+          formControlName="message"
+          class="field"
+          required
+          maxlength="2000"
+          [attr.aria-invalid]="fields.message.touched && fields.message.invalid"
+          aria-describedby="error-message"
+        ></textarea>
+        <div class="error" id="error-message">
+          @if (fields.message.touched && fields.message.invalid) {
+            Write a message of at least 10 characters.
+          }
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+          <button class="action" type="submit">
+            Check message
+            <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+          </button>
+          <button class="plain" type="button" (click)="reset()">Clear</button>
+        </div>
+        @if (checked) {
+          <div class="notice mt-3" role="status">
+            All fields are valid. This demo has not sent or saved your message.
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</div>

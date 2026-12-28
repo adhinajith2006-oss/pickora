@@ -1,0 +1,66 @@
+<header class="shell" (keydown.escape)="close()">
+  <div class="bar">
+    <div (click)="close()">
+      <a class="brand" routerLink="/">
+        <img src="pickora.svg" alt="" />
+        Pickora
+      </a>
+    </div>
+    <nav id="main-nav" [class.open]="menu" aria-label="Main navigation" (click)="close()">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Home
+      </a>
+      <a routerLink="/products" routerLinkActive="active" ariaCurrentWhenActive="page">Products</a>
+      <a routerLink="/about_us" routerLinkActive="active" ariaCurrentWhenActive="page">About Us</a>
+      <a routerLink="/contact_us" routerLinkActive="active" ariaCurrentWhenActive="page">Contact Us</a>
+    </nav>
+    <div class="tools">
+      <button
+        aria-label="Toggle search"
+        [attr.aria-expanded]="search"
+        aria-controls="quick-search"
+        (click)="toggleSearch(query)"
+      >
+        <svg aria-hidden="true" class="icon"><use href="icons.svg#search" /></svg>
+      </button>
+      <a class="saved" routerLink="/saved" (click)="close()" aria-label="Saved products">
+        <svg aria-hidden="true" class="icon"><use href="icons.svg#heart" /></svg>
+        <span class="label">Saved</span>
+        <span class="count">{{ saved.ids().length }}</span>
+      </a>
+      <button
+        class="menu-toggle"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="menu"
+        aria-controls="main-nav"
+        (click)="menu = !menu; search = false"
+      >
+        @if (menu) {
+          <svg aria-hidden="true" class="icon"><use href="icons.svg#close" /></svg>
+        } @else {
+          <svg aria-hidden="true" class="icon"><use href="icons.svg#menu" /></svg>
+        }
+      </button>
+    </div>
+  </div>
+  <form
+    id="quick-search"
+    role="search"
+    [hidden]="!search"
+    (submit)="$event.preventDefault(); find(query.value)"
+  >
+    <input
+      type="search"
+      class="field"
+      #query
+      placeholder="Search the catalogue"
+      aria-label="Search the catalogue"
+    />
+    <button class="action">Search</button>
+  </form>
+</header>

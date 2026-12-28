@@ -1,0 +1,42 @@
+@let item = product();
+<article>
+  <a
+    [routerLink]="['/products', item.id]"
+    [queryParams]="filters()"
+    [attr.aria-label]="'View details for ' + item.title"
+  >
+    <div class="photo">
+      <img
+        [src]="item.image"
+        [alt]="item.title"
+        loading="lazy"
+        (error)="imageFallback($event, item.id)"
+      />
+    </div>
+    <div class="meta">
+      <span>{{ categoryLabel(item.category) }}</span>
+      <span class="rating">
+        <span aria-hidden="true">★</span>
+        {{ item.rating.rate }}
+        <span class="visually-hidden">out of 5</span>
+      </span>
+    </div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description }}</p>
+    <div class="bottom">
+      <strong>{{ item.price | currency: 'USD' }}</strong>
+      <span>
+        View details
+        <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+      </span>
+    </div>
+  </a>
+  <button
+    [class.selected]="saved.has(item.id)"
+    [attr.aria-pressed]="saved.has(item.id)"
+    [attr.aria-label]="'Save ' + item.title"
+    (click)="saved.toggle(item.id)"
+  >
+    <svg aria-hidden="true" class="icon"><use href="icons.svg#heart" /></svg>
+  </button>
+</article>

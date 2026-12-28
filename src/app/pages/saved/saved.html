@@ -1,0 +1,29 @@
+<div class="page-top">
+  <div class="eyebrow">Your collection</div>
+  <h1>Saved products</h1>
+  <p>Use the heart on any product to keep it here on this device.</p>
+</div>
+@if (saved.ids().length) {
+  <app-catalogue-state />
+  <div class="products-grid">
+    @for (item of items(); track item.id) {
+      <app-product-card [product]="item" />
+    }
+  </div>
+  @if (!api.loading() && !api.failed() && !items().length) {
+    <div class="empty">
+      These items are no longer listed.
+      <button class="plain" (click)="clear()">Clear saved list</button>
+    </div>
+  }
+} @else {
+  <div class="empty">
+    <svg aria-hidden="true" class="icon"><use href="icons.svg#heart" /></svg>
+    <h2>No saved products yet</h2>
+    <p>Explore the catalogue to start your list.</p>
+    <a class="action" routerLink="/products">
+      Browse products
+      <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+    </a>
+  </div>
+}

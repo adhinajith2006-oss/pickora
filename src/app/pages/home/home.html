@@ -1,0 +1,36 @@
+<app-carousel />
+<section class="featured">
+  <div class="section-heading">
+    <h2>The shortlist</h2>
+    <a class="link-arrow" routerLink="/products">
+      <span>All products</span>
+      <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+    </a>
+  </div>
+  <div class="editions" role="group" aria-label="Shortlist theme">
+    @for (edition of editions; track edition.title) {
+      <button [attr.aria-pressed]="edition === selected()" (click)="selected.set(edition)">
+        {{ edition.title }}
+      </button>
+    }
+  </div>
+  <app-catalogue-state />
+  <div class="products-grid">
+    @for (item of featured(); track item.id) {
+      <app-product-card [product]="item" />
+    }
+  </div>
+</section>
+<section class="intro">
+  <div>
+    <div class="eyebrow">Meet the editors</div>
+    <h2>Born in a campus print room.</h2>
+    <p>
+      Pickora started as a folded sheet of recommendations passed around a design college in Pune. Today, our editors still build each shortlist around a place to go or a project to start.
+    </p>
+  </div>
+  <a class="action" routerLink="/about_us">
+    Our story
+    <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+  </a>
+</section>

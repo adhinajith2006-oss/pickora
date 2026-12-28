@@ -1,0 +1,48 @@
+<section
+  class="hero"
+  aria-label="Featured collections"
+  aria-roledescription="carousel"
+  [class.gold]="index === 1"
+  [class.blue]="index === 2"
+>
+  @for (slide of slides; track slide.file; let n = $index) {
+    <img
+      [src]="'images/' + slide.file + '.webp'"
+      [alt]="slide.alt"
+      [attr.aria-hidden]="n !== index"
+      [class.current]="n === index"
+      [attr.fetchpriority]="n === 0 ? 'high' : 'low'"
+    />
+  }
+  @let slide = slides[index];
+  <div class="copy" aria-live="polite">
+    <div class="eyebrow">{{ slide.label }}</div>
+    <h1>
+      {{ slide.title }}
+      <br />
+      {{ slide.end }}<span>.</span>
+    </h1>
+    <p>{{ slide.text }}</p>
+    <a routerLink="/products" [queryParams]="{ category: slide.category }" class="action">
+      {{ slide.button }}
+      <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+    </a>
+  </div>
+  <div class="indicators">
+    @for (item of slides; track item.file; let n = $index) {
+      <button
+        [attr.aria-label]="'Show slide ' + (n + 1)"
+        [attr.aria-pressed]="n === index"
+        (click)="index = n"
+      ></button>
+    }
+  </div>
+  <div class="arrows">
+    <button aria-label="Previous slide" (click)="move(-1)">
+      <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+    </button>
+    <button aria-label="Next slide" (click)="move(1)">
+      <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+    </button>
+  </div>
+</section>

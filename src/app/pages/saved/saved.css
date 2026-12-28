@@ -1,0 +1,6 @@
+.empty > .icon {
+  height: 42px;
+  width: 42px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}

@@ -1,0 +1,21 @@
+@if (api.loading()) {
+  <div class="status" role="status">
+    <div class="spinner-border spinner-border-sm"></div>
+    Loading products…
+  </div>
+} @else if (api.failed()) {
+  <div class="notice" role="alert">
+    The catalogue couldn’t load.
+    <button class="plain" (click)="api.load(true)">Try again</button>
+  </div>
+} @else if (!api.products().length) {
+  <div class="notice">
+    No products available.
+    <button class="plain" (click)="api.load(true)">Reload</button>
+  </div>
+} @else if (api.offline()) {
+  <div role="status" class="notice">
+    Live data is unavailable. Showing a saved catalogue.
+    <button class="plain" (click)="api.load(true)">Retry live data</button>
+  </div>
+}

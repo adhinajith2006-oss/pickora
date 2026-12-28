@@ -1,0 +1,35 @@
+<article class="page-top">
+  <section class="story">
+    <div>
+      <div class="eyebrow">About Pickora</div>
+      <h1>From paper to pixels.</h1>
+      <p>
+        Pickora began in 2024 as a one-page zine at a design college in Pune. Three friends
+        filled the first issue with their picks for a campus festival, from a rain jacket for the
+        outdoor stage to a solid-state drive for the film crew.
+      </p>
+      <p>
+        Readers started circling their favourites and asking for more details. We moved the zine online
+        so you can open a pick, check its price and rating, and keep a list of your own.
+      </p>
+      <a class="action mt-2" routerLink="/products">
+        Explore products
+        <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow" /></svg>
+      </a>
+    </div>
+    <img src="images/studio.webp" alt="Three Pickora editors reviewing a zine in the Pune studio" />
+  </section>
+  <section>
+    <h2>How to use Pickora</h2>
+    <div class="row g-3 mt-2">
+      @for (value of values; track value.name) {
+        <div class="col-md-4">
+          <div class="value h-100">
+            <h3>{{ value.name }}</h3>
+            <p>{{ value.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</article>

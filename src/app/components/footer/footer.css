@@ -1,0 +1,17 @@
+footer {
+  background: var(--ink);
+  color: #fff;
+  padding: 50px 0;
+}
+nav,
+small {
+  font-size: 0.9rem;
+  color: #e8e5e2;
+}
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.brand img {
+  filter: brightness(1.8);
+}
